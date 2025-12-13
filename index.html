@@ -3,154 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صفحه حرفه‌ای انیمیشنی</title>
+  <title>درخواست مجوز</title>
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <style>
     body {
-      font-family: 'Arial', sans-serif;
-      background: #f5f7fa;
+      font-family: "Arial", sans-serif;
+      background: #f3f4f6;
       overflow-x: hidden;
     }
-    .hero {
-      background: linear-gradient(135deg, #4f46e5, #06b6d4);
-      color: white;
-      text-align: center;
-      padding: 100px 20px;
-      clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+    #logo {
+      width: 120px;
+      border-radius: 100%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      animation: float 5s ease-in-out infinite;
     }
-    .hero h1 {
-      font-size: 3rem;
-      margin-bottom: 20px;
-    }
-    .hero p {
-      font-size: 1.2rem;
-      margin-bottom: 30px;
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
     }
     .btn-gradient {
-      padding: 10px 25px;
-      font-size: 1rem;
-      background: linear-gradient(to right, #22c55e, #a78bfa);
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      padding: 15px 30px;
       color: white;
-      border: none;
+      font-size: 1rem;
       border-radius: 25px;
       cursor: pointer;
-      transition: all 0.3s ease-in-out;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: inline-block;
+      text-align: center;
     }
     .btn-gradient:hover {
       transform: scale(1.1);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 15px rgba(51, 51, 51, 0.2);
     }
-    .card {
-      perspective: 1000px;
-    }
-    .card-inner:hover {
-      transform: rotateY(180deg);
-    }
-    .card-inner {
-      transition: transform 0.6s ease-in-out;
-      transform-style: preserve-3d;
-      position: relative;
-      height: 200px;
-      background: #ffffff;
-    }
-    .card-front, .card-back {
-      backface-visibility: hidden;
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 15px;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    }
-    .card-front {
-      background: linear-gradient(to bottom right, #4f46e5, #22d3ee);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .card-back {
-      background: #ffffff;
-      color: #333;
-      transform: rotateY(180deg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .status {
+      margin-top: 20px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1d4ed8;
     }
     footer {
-      text-align: center;
-      padding: 20px;
-      background: #f3f4f6;
       margin-top: 50px;
-      font-size: 0.9rem;
+      padding: 20px;
+      text-align: center;
+      background: #f3f4f6;
+      font-size: 0.875rem;
     }
   </style>
 </head>
 <body>
-  <!-- بخش هدر -->
-  <header class="hero">
-    <h1 class="hero-title">اپلیکیشن حرفه‌ای شما</h1>
-    <p>با امکانات پیشرفته و طراحی کاربرپسند</p>
-    <button class="btn-gradient">درباره ما بیشتر بدانید</button>
+  <!-- سربرگ -->
+  <header class="py-6 text-center">
+    <img id="logo" src="https://uploadkon.ir/uploads/4e7913_25IMG-0836.jpeg" alt="لوگوی برنامه">
+    <h1 class="text-3xl font-bold mt-4 text-gray-800">درخواست مجوزهای موردنیاز</h1>
+    <p class="text-gray-600 mt-2">برای ادامه استفاده از اپلیکیشن، تنظیمات مرورگر را بررسی کنید و دسترسی لازم را بدهید.</p>
   </header>
 
-  <!-- بخش کارت‌ها -->
-  <main class="grid lg:grid-cols-3 sm:grid-cols-2 gap-6 px-10 mt-16">
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-front">
-          <h2>ویژگی اول</h2>
-          <p>توضیحات بیشتر</p>
-        </div>
-        <div class="card-back">
-          <p>جزئیات دقیق‌تر در این قسمت قرار می‌گیرد.</p>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-front">
-          <h2>ویژگی دوم</h2>
-          <p>توضیحات بیشتر</p>
-        </div>
-        <div class="card-back">
-          <p>جزئیات در اینجا نمایش داده می‌شود.</p>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-front">
-          <h2>ویژگی سوم</h2>
-          <p>توضیحات بیشتر</p>
-        </div>
-        <div class="card-back">
-          <p>اطلاعات کامل‌تر محصول.</p>
-        </div>
-      </div>
-    </div>
+  <!-- بخش دکمه‌ها -->
+  <main class="flex flex-col items-center">
+    <button class="btn-gradient mt-6" onclick="requestGeolocation()">درخواست دسترسی به مکان</button>
+    <p id="statusLocation" class="status"></p>
+
+    <button class="btn-gradient mt-6" onclick="requestCamera()">درخواست دسترسی به دوربین</button>
+    <p id="statusCamera" class="status"></p>
+
+    <button class="btn-gradient mt-6" onclick="requestMicrophone()">درخواست دسترسی به میکروفون</button>
+    <p id="statusMicrophone" class="status"></p>
   </main>
 
   <!-- فوتر -->
   <footer>
-    <p>© تمام حقوق برای برنامه شما محفوظ است - 2025</p>
+    <p>© 2025 - تمامی حقوق برای برنامه شما محفوظ است.</p>
   </footer>
 
-  <!-- انیمیشن‌های GSAP -->
+  <!-- اسکریپت‌ها -->
   <script>
-    gsap.from(".hero-title", { duration: 1, y: -50, opacity: 0, delay: 0.5 });
-    gsap.from(".hero p", { duration: 1, y: -30, opacity: 0, delay: 0.7 });
-    gsap.from(".btn-gradient", { duration: 1, scale: 0.8, opacity: 0, delay: 0.9 });
-    gsap.from(".card", { 
-      duration: 1, 
-      y: 50, 
-      opacity: 0, 
-      delay: 1, 
-      stagger: 0.2 
-    });
+    // درخواست مکان
+    function requestGeolocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            document.getElementById("statusLocation").textContent =
+              "مکان کاربر: (" + position.coords.latitude + ", " + position.coords.longitude + ")";
+          },
+          (error) => {
+            document.getElementById("statusLocation").textContent = "مجوز مکان رد شد یا غیر فعال است.";
+          }
+        );
+      } else {
+        document.getElementById("statusLocation").textContent = "مرورگر شما از مکان پشتیبانی نمی‌کند.";
+      }
+    }
+
+    // درخواست دوربین
+    async function requestCamera() {
+      try {
+        await navigator.mediaDevices.getUserMedia({ video: true });
+        document.getElementById("statusCamera").textContent = "دوربین مجوز گرفت!";
+      } catch (error) {
+        document.getElementById("statusCamera").textContent = "مجوز دوربین رد شد یا غیر فعال است.";
+      }
+    }
+
+    // درخواست میکروفون
+    async function requestMicrophone() {
+      try {
+        await navigator.mediaDevices.getUserMedia({ audio: true });
+        document.getElementById("statusMicrophone").textContent = "میکروفون مجوز گرفت!";
+      } catch (error) {
+        document.getElementById("statusMicrophone").textContent = "مجوز میکروفون رد شد یا غیر فعال است.";
+      }
+    }
+
+    // انیمیشن رفتاری با GSAP
+    gsap.from("#logo", { duration: 1, scale: 0, ease: "elastic.out(1, 0.3)" });
+    gsap.from("h1", { duration: 1.5, y: -50, opacity: 0, ease: "power4.out", delay: 0.3 });
+    gsap.from("p", { duration: 1.5, y: -50, opacity: 0, ease: "power4.out", delay: 0.5 });
+    gsap.from(".btn-gradient", { duration: 1, y: 50, opacity: 0, stagger: 0.2, ease: "power4.out", delay: 0.7 });
   </script>
 </body>
 </html>
