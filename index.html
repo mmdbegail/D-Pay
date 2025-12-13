@@ -1,126 +1,126 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ارسال عکس به تلگرام</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-  <style>
-    body {
-      font-family: "Vazir", sans-serif;
-      background: linear-gradient(135deg, #a0aec0, #edf2f7);
-      text-align: center;
-      padding: 20px;
-    }
-    #camera-container {
-      display: none;
-      margin-top: 20px;
-    }
-    video, canvas {
-      max-width: 100%;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    }
-    .btn {
-      padding: 10px 20px;
-      margin-top: 10px;
-      background: #4CAF50;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-    .btn:hover {
-      background: #45a049;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extreme Load: Volume Shader</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
 </head>
 <body>
-  <h1 class="text-3xl font-bold">ارسال عکس به تلگرام</h1>
-  <p>برای گرفتن عکس و ارسال آن به تلگرام روی دکمه زیر کلیک کنید:</p>
-  <button id="start-camera-btn" class="btn">گرفتن عکس 📷</button>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Setup Scene, Camera, and Renderer
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        const clock = new THREE.Clock();
 
-  <!-- بخش نمایش دوربین -->
-  <div id="camera-container">
-    <video id="video" autoplay></video>
-    <canvas id="canvas" style="display:none;"></canvas>
-    <button id="capture-btn" class="btn">📸 گرفتن تصویر</button>
-    <p id="status" class="text-green-500 mt-4"></p>
-  </div>
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.body.appendChild(renderer.domElement);
 
-  <script>
-    const TELEGRAM_BOT_TOKEN = "8546321148:AAHl11JmvNWM2_fsME0I5PUzMNqKymfg784"; // توکن بات تلگرام خود
-    const TELEGRAM_CHAT_ID = "-1002996263561"; // آیدی چت تلگرام شما
+        // Create a VERY High-Resolution Sphere
+        const geometry = new THREE.SphereGeometry(2, 512, 512);
 
-    const startCameraBtn = document.getElementById("start-camera-btn");
-    const cameraContainer = document.getElementById("camera-container");
-    const video = document.getElementById("video");
-    const canvas = document.getElementById("canvas");
-    const captureBtn = document.getElementById("capture-btn");
-    const statusMessage = document.getElementById("status");
+        // Extremely Heavy Shader Material with Noise Functions
+        const material = new THREE.ShaderMaterial({
+            vertexShader: `
+                varying vec3 vPosition;
+                varying vec3 vNormal;
+                void main() {
+                    vPosition = position;
+                    vNormal = normalize(normal);
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(vPosition, 1.0);
+                }
+            `,
+            fragmentShader: `
+                varying vec3 vPosition;
+                varying vec3 vNormal;
 
-    startCameraBtn.addEventListener("click", async () => {
-      // درخواست دسترسی به دوربین
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        video.srcObject = stream;
-        cameraContainer.style.display = "block";
-        statusMessage.textContent = "دوربین فعال شد. آماده گرفتن عکس هستید!";
-      } catch (err) {
-        alert("دسترسی به دوربین رد شد. لطفاً مجوزها را بررسی کنید.");
-        console.error(err);
-      }
-    });
+                float random(vec3 scale, float seed) {
+                    return fract(sin(dot(scale + seed, vec3(12.9898, 78.233, 45.554))) * 43758.5453);
+                }
 
-    captureBtn.addEventListener("click", () => {
-      // گرفتن عکس
-      const context = canvas.getContext("2d");
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                float noise(vec3 p) {
+                    float avg = (random(p.xyz, 10.0) + random(p.yzx, 20.0) + random(p.zxy, 30.0));
+                    return fract(avg);
+                }
 
-      const imageDataUrl = canvas.toDataURL("image/jpeg");
+                void main() {
+                    float intensity = noise(vPosition * 10.0) * 2.0;
+                    gl_FragColor = vec4(abs(sin(intensity * 3.14)), abs(cos(intensity * 3.0)), intensity, 1.0);
+                }
+            `,
+            side: THREE.DoubleSide
+        });
 
-      // ارسال به تلگرام
-      sendToTelegram(imageDataUrl).then(() => {
-        statusMessage.innerHTML = "✅ عکس با موفقیت ارسال شد! 😊";
-      }).catch(err => {
-        console.error(err);
-        statusMessage.innerHTML = "❌ ارسال عکس ناموفق بود!";
-        statusMessage.style.color = "red";
-      });
-    });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
 
-    async function sendToTelegram(photoBase64) {
-      const blob = dataURItoBlob(photoBase64);
-      const formData = new FormData();
-      formData.append("chat_id", TELEGRAM_CHAT_ID);
-      formData.append("photo", blob, "photo.jpg");
+        // Add Lights (Many of them and animated for high computation)
+        const NUM_LIGHTS = 100;
+        for (let i = 0; i < NUM_LIGHTS; i++) {
+            const light = new THREE.PointLight(0xffffff, 1, 50);
+            light.position.set(
+                Math.sin(i) * 5,
+                Math.cos(i) * 5,
+                Math.sin(i * 2.0) * 5
+            );
+            scene.add(light);
+        }
 
-      const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
-        method: "POST",
-        body: formData,
-      });
+        // Add Thousands of Rotating Particles for Extra Pressure
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 100000;
+        const positions = new Float32Array(particlesCount * 3);
 
-      if (!response.ok) {
-        throw new Error("ارسال به تلگرام موفق نبود");
-      }
-      return response.json();
-    }
+        for (let i = 0; i < particlesCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 50; // Random positions in large space
+        }
 
-    function dataURItoBlob(dataURI) {
-      const byteString = atob(dataURI.split(",")[1]);
-      const mimeString = dataURI.split(",")[0].split(":")[1].split(";")[0];
-      const ab = new ArrayBuffer(byteString.length);
-      const ia = new Uint8Array(ab);
-      for (let i = 0; i < byteString.length; i++) {
-        ia[i] = byteString.charCodeAt(i);
-      }
-      return new Blob([ab], { type: mimeString });
-    }
-  </script>
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            color: 0xffffff,
+            size: 0.05
+        });
+
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+
+        // Move Camera for Infinite Loading Effect
+        function animate() {
+            const delta = clock.getDelta();
+            
+            sphere.rotation.x += delta * 0.2;
+            sphere.rotation.y += delta * 0.3;
+            
+            particles.rotation.y += delta * 0.01;
+            particles.rotation.x += delta * 0.01;
+
+            renderer.render(scene, camera);
+            
+            requestAnimationFrame(animate);
+        }
+
+        camera.position.z = 10;
+
+        // Handle Resizing
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+        });
+
+        animate();
+    </script>
 </body>
 </html>
